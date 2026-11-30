@@ -1,0 +1,5 @@
+<%- include('partials/header') %>
+<section class="hero p-4 p-md-5 rounded-4">
+<div class="row align-items-center g-4"><div class="col-md-8"><p class="eyebrow">YOUR STUDY SPACE</p><h1 class="display-4 fw-bold">Keep every deadline in sight.</h1><p class="lead">Organize courses, track upcoming assignments, and see your progress in one simple directory.</p><a class="btn btn-primary btn-lg" href="/assignments">Open assignment directory</a></div><div class="col-md-4"><div class="hero-card"><p class="eyebrow">HOW IT WORKS</p><p>01 · Add a deadline</p><p>02 · Update your progress</p><p class="mb-0">03 · Keep your list current</p></div></div></div></section>
+<section class="row g-3 mt-4" aria-label="Features"><% for (const item of [['Plan ahead','Save your course and due date.'],['Track progress','Mark work as started or completed.'],['Stay organized','Edit or remove outdated records.']]) { %><div class="col-md-4"><div class="feature p-4 h-100"><h2 class="h5"><%= item[0] %></h2><p class="mb-0 text-secondary"><%= item[1] %></p></div></div><% } %></section>
+<%- include('partials/footer') %>

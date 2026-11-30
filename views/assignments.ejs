@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"><div><p class="eyebrow">DIRECTORY</p><h1 class="mb-1">Assignments</h1><p class="text-secondary mb-0">All saved assignments, ordered by due date.</p></div><a class="btn btn-primary" href="/assignments/new">+ Add assignment</a></div>
+<div class="row g-3 mb-4"><% for (const stat of [['Total', assignments.length], ['In progress', assignments.filter(a=>a.status==='In progress').length], ['Completed', assignments.filter(a=>a.status==='Completed').length]]) { %><div class="col-4"><div class="feature p-3"><div class="text-secondary small"><%= stat[0] %></div><div class="fs-3 fw-bold"><%= stat[1] %></div></div></div><% } %></div>
+<p class="small text-secondary">The list is public. Adding, editing, or deleting requires editor credentials.</p>
+<% if (!assignments.length) { %><div class="feature p-5 text-center"><h2 class="h5">No assignments yet</h2><p>Add your first demo assignment to get started.</p><a href="/assignments/new" class="btn btn-outline-primary">Add assignment</a></div><% } else { %>
+<div class="feature table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Assignment / notes</th><th>Course</th><th>Due date</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+<!-- EJS escaped output prevents user-supplied HTML from being rendered as code. -->
+<% assignments.forEach(a => { %><tr><td><strong><%= a.title %></strong><% if(a.notes) { %><div class="small text-secondary notes"><%= a.notes %></div><% } %></td><td><%= a.course %></td><td class="text-nowrap"><%= a.dueDate %></td><td><span class="status"><%= a.status %></span></td><td><div class="d-flex gap-2"><a class="btn btn-outline-primary btn-sm" href="/assignments/<%= a._id %>/edit">Edit</a><form method="post" action="/assignments/<%= a._id %>/delete" data-confirm-delete><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-outline-danger btn-sm" type="submit">Delete</button></form></div></td></tr><% }); %>
+</tbody></table></div><% } %>
+<%- include('partials/footer') %>
